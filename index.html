@@ -1,5 +1,5 @@
 <title>英语从零开始 · 练习册</title>
-<meta name="description" content="零基础英语入门：字母发音、生存短语、七天练习计划">
+<meta name="description" content="零基础英语入门：字母发音、生存短语、跟读练习、七天计划与进阶路线、听力素材推荐">
 <style>
   /* Light tokens. --accent-strong / --good / --ink-faint are the "small text"
      colors, so they are tuned to clear 4.5:1 on --bg, --surface AND on their
@@ -610,6 +610,35 @@
   .day-title { display: block; font-weight: 700; font-size: 14.5px; }
   .day-detail { display: block; margin: 3px 0 0; color: var(--ink-soft); font-size: 13.5px; }
 
+  /* ---------- stage roadmap ---------- */
+  .stage-list { display: flex; flex-direction: column; }
+  .stage-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .stage-row:first-child { border-top: none; }
+  .stage-tag {
+    align-self: start;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 5px 9px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .stage-row h3 { font-size: 16.5px; font-weight: 700; }
+  .stage-row p { margin: 5px 0 0; color: var(--ink-soft); font-size: 14.5px; }
+  @media (max-width: 620px) {
+    .stage-row { grid-template-columns: 92px 1fr; gap: 12px; }
+  }
+
   /* ---------- tips as pinned notes ---------- */
   /* 300px floor => 2×2 for the four notes at desktop and tablet, 1 column on a
      phone. The old 220px floor gave 3 across and left a lone note on row 2. */
@@ -657,6 +686,28 @@
   .note:hover { transform: rotate(0deg) translateY(-3px); box-shadow: var(--shadow-lift); }
   .note h3 { font-size: 14.5px; line-height: 1.45; margin-bottom: 7px; }
   .note p { margin: 0; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ---------- resource cards ---------- */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+  .resource-card {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .resource-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+  .resource-card h3 { font-size: 16px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .resource-card .resource-zh { font-size: 12.5px; font-weight: 600; color: var(--ink-faint); }
+  .resource-card p { margin: 8px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+  .resource-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--accent-strong); }
 
   footer {
     border-top: 1px solid var(--line);
@@ -707,7 +758,10 @@
       <a class="tab-link" href="#path" data-sec="path">学习路径</a>
       <a class="tab-link" href="#alphabet" data-sec="alphabet">字母发音</a>
       <a class="tab-link" href="#phrases" data-sec="phrases">生存短语</a>
+      <a class="tab-link" href="#shadow" data-sec="shadow">跟读练习</a>
       <a class="tab-link" href="#plan" data-sec="plan">七天计划</a>
+      <a class="tab-link" href="#roadmap" data-sec="roadmap">进阶路线</a>
+      <a class="tab-link" href="#resources" data-sec="resources">听力素材</a>
       <a class="tab-link" href="#tips" data-sec="tips">学习贴士</a>
     </div>
   </div>
@@ -752,7 +806,7 @@
         </div>
         <div class="path-step">
           <div class="path-num">5</div>
-          <div><h3>用七天养成每天开口的习惯</h3><p>语言是练出来的，不是背出来的。照下面的七天计划走一遍，让这些话变成反应，不再是知识。</p></div>
+          <div><h3>用七天养成每天开口的习惯</h3><p>语言是练出来的，不是背出来的。照下面的七天计划走一遍，让这些话变成反应，不再是知识。七天之后还想往前走，可以看后面的「进阶路线」。</p></div>
         </div>
       </div>
     </div>
@@ -789,6 +843,40 @@
 
   <hr class="rule" />
 
+  <section id="shadow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Shadowing · 边听边跟</span>
+        <h2>跟读模仿，让嘴和耳朵一起练</h2>
+        <p>这是少数有研究支持、对发音和语调提升很扎实的方法：听一句，几乎同步跟着说出来，不用先保证每个词都听懂。下面五步有先后顺序，跟着走一遍就是一次完整的练习。</p>
+      </div>
+      <div class="path">
+        <div class="path-step">
+          <div class="path-num">1</div>
+          <div><h3>选一段材料</h3><p>句子不用长，上面「生存短语」里任意一句，或者「听力素材」里推荐的音频都可以。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">2</div>
+          <div><h3>先完整听一遍</h3><p>不跟读，只是让耳朵熟悉整体的语调和节奏，听不懂具体单词没关系。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">3</div>
+          <div><h3>再放一遍，几乎同步跟说</h3><p>重点模仿语调的起伏和停顿，不是把每个词读准——像跟着哼一段旋律。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">4</div>
+          <div><h3>挑出说得别扭的一两句</h3><p>单独放慢速度，反复跟读几遍，直到说出来不别扭为止。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">5</div>
+          <div><h3>顺口了就换材料</h3><p>不用在同一段反复太多遍，跟顺了就往前走，隔一两天换一段新的。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
   <section id="plan">
     <div class="wrap">
       <div class="section-head">
@@ -799,6 +887,60 @@
       <div class="progress-label" aria-live="polite"><span id="progressText">0 / 7 天已完成</span><span id="progressPct">0%</span></div>
       <div class="progress-bar" id="progressBar" role="progressbar" aria-label="七天计划完成进度" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
       <div class="day-list" id="dayList"></div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Roadmap · 七天之后</span>
+        <h2>从开口到自如对话，还有一条更长的路</h2>
+        <p>诚实地说：达到能自如日常对话的程度，研究给出的量级大约是 600–1000 小时的持续输入和练习，不是一周能学完的事。这是七天之后大致会经历的几个阶段，用的是欧洲语言教学通用的 CEFR 标准翻成大白话，方便你对照自己现在能做到什么。</p>
+      </div>
+      <div class="stage-list">
+        <div class="stage-row">
+          <span class="stage-tag" lang="en">WEEK 1</span>
+          <div><h3>已经在做的这一步</h3><p>认全 26 个字母，能说出十几句生存短语，开口不再是最难的部分。</p></div>
+        </div>
+        <div class="stage-row">
+          <span class="stage-tag" lang="en">MONTH 1 · A1</span>
+          <div><h3>能应付“套路化”的对话</h3><p>自我介绍、打招呼、问路、点餐这类有固定套路的场景能应付；能听懂专门放慢速度说给学习者听的英语。</p></div>
+        </div>
+        <div class="stage-row">
+          <span class="stage-tag" lang="en">MONTH 3 · A2</span>
+          <div><h3>能聊熟悉的话题</h3><p>就家庭、工作、日常安排这类熟悉话题能简单交流，中间还会卡壳、找词，但能把意思说清楚。</p></div>
+        </div>
+        <div class="stage-row">
+          <span class="stage-tag" lang="en">MONTH 6 · B1</span>
+          <div><h3>大致就是“自如对话”</h3><p>大部分日常话题能自如交流，碰到生词能换种说法绕过去；能听懂不是专门为学习者简化过的日常内容。这不是终点，但已经能真正开始享受用英语交流这件事了。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="resources">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Resources · 输入从哪里来</span>
+        <h2>免费的精听 / 泛听素材</h2>
+        <p>「多听」要听得懂才有效，比较理想的区间是能听懂 70%–90% 的内容，太难反而打击信心。另外，英语口语里最常用的 1000 个词大概能覆盖 85% 的日常对话，所以多听生活化的场景，比专门背生词表更划算。下面两个都是免费、不用注册、专门为学习者做的素材。</p>
+      </div>
+      <div class="resources-grid">
+        <a class="resource-card" href="https://learningenglish.voanews.com" target="_blank" rel="noopener noreferrer">
+          <h3>VOA Learning English<span class="resource-zh">美国之音慢速英语</span></h3>
+          <p>语速比正常新闻慢很多，词汇量控制在核心范围内，大部分内容配文字稿，方便对照着听。</p>
+          <span class="resource-link">打开网站 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="resource-card" href="https://coffeebreaklanguages.com/english/" target="_blank" rel="noopener noreferrer">
+          <h3>Coffee Break English<span class="resource-zh">播客</span></h3>
+          <p>专门给 A1–A2 阶段设计的播客，从最基础的日常对话开始，Spotify / Apple Podcasts 都能找到。</p>
+          <span class="resource-link">打开网站 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
     </div>
   </section>
 
