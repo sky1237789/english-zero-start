@@ -1,0 +1,1090 @@
+<title>英语从零开始 · 第一本练习册</title>
+<meta name="description" content="零基础英语入门：字母发音、生存短语、七天练习计划">
+<style>
+  /* Light tokens. --accent-strong / --good / --ink-faint are the "small text"
+     colors, so they are tuned to clear 4.5:1 on --bg, --surface AND on their
+     own -soft backgrounds. */
+  :root,
+  :root[data-theme="light"] {
+    /* without this the native checkbox in the week plan renders as a glaring
+       white square on the dark palette */
+    color-scheme: light;
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --ink: #1b2430;
+    --ink-soft: #4b5566;
+    --ink-faint: #68707f;
+    --line: #d9deea;
+    --line-strong: #c3cbdd;
+    /* decorative hero rules only — a border needs more contrast than a texture */
+    --paper-rule: #d9deea;
+    --accent: #e29a3a;
+    --accent-strong: #96591a;
+    --accent-soft: #fbecd6;
+    --good: #2e7462;
+    --good-soft: #e4f2ee;
+    --shadow: 0 1px 2px rgba(27, 36, 48, 0.06);
+    --shadow-lift: 0 8px 20px rgba(27, 36, 48, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #10151d;
+      --surface: #1a2130;
+      --ink: #eceff5;
+      --ink-soft: #a9b2c3;
+      --ink-faint: #828a9d;
+      --line: #2b3446;
+      --line-strong: #384258;
+      --paper-rule: #1f2735;
+      --accent: #f0b15a;
+      --accent-strong: #ffcb85;
+      --accent-soft: #3a2c17;
+      --good: #6fbfa8;
+      --good-soft: #16332c;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #10151d;
+    --surface: #1a2130;
+    --ink: #eceff5;
+    --ink-soft: #a9b2c3;
+    --ink-faint: #828a9d;
+    --line: #2b3446;
+    --line-strong: #384258;
+    --paper-rule: #1f2735;
+    --accent: #f0b15a;
+    --accent-strong: #ffcb85;
+    --accent-soft: #3a2c17;
+    --good: #6fbfa8;
+    --good-soft: #16332c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-delay: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  /* Sticky nav is ~62px tall — keep anchored sections clear of it. */
+  section[id], .hero { scroll-margin-top: 76px; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .en {
+    font-family: ui-rounded, "SF Pro Rounded", Avenir, "Century Gothic", "Segoe UI", sans-serif;
+  }
+
+  .phon {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+    color: var(--ink-soft);
+    font-size: 0.9em;
+  }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+  a { color: inherit; }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .wrap-wide {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .brand .en { color: var(--accent-strong); font-size: 15px; letter-spacing: 0.02em; }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    /* let the tab strip shrink inside the flex nav instead of pushing it wide */
+    flex: 1 1 auto;
+    min-width: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* overflow clips focus rings on the cross axis — buy back the 4px */
+    padding: 4px;
+    margin: -4px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-link {
+    flex: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .tab-link:hover { color: var(--ink); border-color: var(--line-strong); }
+  .tab-link.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-strong);
+    font-weight: 600;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    padding: 76px 0 64px;
+    /* faint warm paper wash, derived from the amber token so it flips with theme */
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--accent-soft) 16%, var(--bg)),
+      var(--bg) 82%
+    );
+  }
+  /* The ruled lines live on a pseudo-element so they can fade out top and bottom
+     instead of stopping dead at the hero edge. Hard colour stops = crisp 1px
+     rules; the old 37px→38px ramp rendered as a blur. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 37px,
+      var(--paper-rule) 37px,
+      var(--paper-rule) 38px
+    );
+    background-position: 0 96px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 52%, transparent 97%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 52%, transparent 97%);
+  }
+  .hero > .wrap { position: relative; z-index: 1; }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes stampIn {
+    from { opacity: 0; transform: rotate(-9deg) scale(0.92); }
+    to { opacity: 1; transform: rotate(-3deg) scale(1); }
+  }
+  .hero .stamp { animation: stampIn 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .hero h1,
+  .hero p.lede,
+  .hero .hero-cta { animation: riseIn 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .hero h1 { animation-delay: 0.08s; }
+  .hero p.lede { animation-delay: 0.16s; }
+  .hero .hero-cta { animation-delay: 0.24s; }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid var(--accent);
+    color: var(--accent-strong);
+    border-radius: 999px;
+    padding: 6px 16px 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .hero h1 {
+    margin-top: 22px;
+    font-size: clamp(32px, 5.4vw, 50px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 .en {
+    display: block;
+    font-size: 0.42em;
+    font-weight: 600;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero p.lede {
+    /* CJK counts as 1ch here, so 60ch is far too wide for Chinese body copy —
+       38em keeps the measure near 38 characters per line */
+    max-width: 38em;
+    margin: 18px 0 0;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  /* One rule per button style. #241605 is a fixed near-black brown: 7.5:1 on
+     the light amber, 9.4:1 on the dark amber, so it needs no per-theme
+     override at all. */
+  .btn-primary { background: var(--accent); color: #241605; }
+  .btn-primary:hover { background: var(--accent-strong); color: var(--surface); }
+  :root[data-theme="dark"] .btn-primary:hover { color: #241605; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .btn-primary:hover { color: #241605; }
+  }
+  .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+  .btn:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0; }
+  .section-head { margin-bottom: 30px; }
+  .eyebrow {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    margin-bottom: 8px;
+  }
+  .section-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.005em; }
+  /* Measure in em, not ch: `ch` is the width of "0", so a ch-based max-width is
+     roughly half the intended measure once the text is Chinese. 46em keeps these
+     intros on one line at desktop width; `pretty` stops a lone 力。/ 思。 from
+     dropping to a line of its own when they do wrap. */
+  .section-head p {
+    color: var(--ink-soft);
+    margin: 9px 0 0;
+    max-width: 46em;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+  /* ---------- learning path (real sequence) ---------- */
+  .path { display: flex; flex-direction: column; }
+  .path-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 18px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .path-step:first-child { border-top: none; }
+  .path-num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .path-step h3 { font-size: 16.5px; font-weight: 700; }
+  .path-step p { margin: 5px 0 0; color: var(--ink-soft); font-size: 14.5px; }
+
+  /* ---------- alphabet flip cards ---------- */
+  .abc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+  }
+  .abc-card {
+    aspect-ratio: 1 / 1;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    padding: 0;
+    cursor: pointer;
+    /* perspective belongs on each card — on the grid, one shared vanishing
+       point skewed every card that wasn't in the middle of the row */
+    perspective: 600px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .abc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .abc-card:hover .abc-inner { transform: rotateY(180deg); }
+  }
+  /* touch devices have no hover, so the card also flips on tap (.flipped) */
+  .abc-card:focus-visible .abc-inner,
+  .abc-card.flipped .abc-inner {
+    transform: rotateY(180deg);
+  }
+  .abc-face {
+    position: absolute;
+    inset: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    /* the longest phonetic (/ˈdʌbəljuː/) is close to the card width — clip
+       rather than let anything spill over the rounded edge */
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .abc-card:hover .abc-face,
+  .abc-card:focus-visible .abc-face { border-color: var(--line-strong); }
+  .abc-card:hover .abc-back,
+  .abc-card:focus-visible .abc-back { border-color: var(--accent); }
+  .abc-front .letter {
+    font-family: ui-rounded, "SF Pro Rounded", Avenir, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+  .abc-front .phon { margin-top: 4px; font-size: 12px; }
+  .abc-back {
+    transform: rotateY(180deg);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    gap: 1px;
+    padding: 6px 5px;
+    text-align: center;
+    /* three tight lines (word / 音标 / 中文) inside a square card */
+    line-height: 1.3;
+  }
+  .abc-back .word { font-family: ui-rounded, "SF Pro Rounded", Avenir, sans-serif; font-weight: 700; font-size: 14px; color: var(--accent-strong); }
+  .abc-back .phon { font-size: 10.5px; letter-spacing: -0.01em; }
+  .abc-back .zh { font-size: 12px; color: var(--ink-soft); }
+  .abc-hint { margin-top: 16px; font-size: 13px; line-height: 1.7; color: var(--ink-faint); }
+
+  /* ---------- phrase tabs ---------- */
+  /* Notebook-divider tabs: the strip carries a baseline rule and the selected
+     tab breaks through it, so the tab reads as attached rather than floating. */
+  .ptabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+    padding: 0 2px;
+  }
+  .ptab {
+    padding: 9px 16px;
+    margin-bottom: -1px;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--ink-faint);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ptab:hover { color: var(--ink); background: var(--surface); }
+  .ptab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+    border-bottom-color: var(--surface);
+    box-shadow: 0 2px 0 var(--accent) inset;
+  }
+  .ptab:focus-visible { outline-offset: -2px; }
+  .ppanel { display: none; }
+  .ppanel.active { display: block; }
+  .ppanel:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; border-radius: 12px; }
+  .phrase-table {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  /* Each row is a <button> when the browser can speak (see JS), a plain <div>
+     otherwise — hence the button reset here. The trailing `auto` track collapses
+     when there is no speaker icon to put in it. */
+  .phrase-row {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1.3fr 1.1fr 1fr auto;
+    gap: 12px;
+    padding: 14px 18px;
+    border: none;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    /* `font: inherit`, not just font-family — a <button> also resets font-size to
+       ~13px, which would silently shrink `.phon` (sized in em) */
+    font: inherit;
+    text-align: left;
+    align-items: baseline;
+    transition: background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.phrase-row { cursor: pointer; }
+  .phrase-row:first-child { border-top: none; }
+  /* outline pulled inward — .phrase-table clips overflow for its rounded corners */
+  .phrase-row:focus-visible { outline-offset: -2px; }
+  button.phrase-row:hover { background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+  button.phrase-row:active { background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface)); }
+  .phrase-row .en { font-weight: 700; font-size: 15px; }
+  .phrase-row .zh { color: var(--ink-soft); font-size: 14px; }
+  /* inline SVG rather than 🔊 — an emoji is a colour glyph that ignores the
+     palette and renders differently on every platform */
+  .phrase-row .say {
+    align-self: center;
+    display: flex;
+    color: var(--ink-faint);
+    opacity: 0.75;
+    transition: opacity 0.15s ease, color 0.15s ease;
+  }
+  .phrase-row .say svg { display: block; }
+  button.phrase-row:hover .say,
+  button.phrase-row:focus-visible .say { opacity: 1; color: var(--accent-strong); }
+  @media (max-width: 620px) {
+    /* stack in DOM order (English → 音标 → 中文) so the sound stays next to the
+       word and screen-reader order matches what's on screen — the old
+       `.phon { order: 3 }` moved the phonetics visually but not in the DOM.
+       The speaker keeps its own column, centred against the whole stack. */
+    .phrase-row { grid-template-columns: 1fr auto; gap: 2px 12px; padding: 13px 16px; }
+    .phrase-row .en,
+    .phrase-row .phon,
+    .phrase-row .zh { grid-column: 1; }
+    /* `1 / -1` would resolve against the (row-less) explicit grid and collapse to
+       a single row — the three stacked text lines are implicit, so span them */
+    .phrase-row .say { grid-column: 2; grid-row: 1 / span 3; }
+    .phrase-row .zh { margin-top: 2px; }
+  }
+
+  /* ---------- week plan ---------- */
+  .progress-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--good);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .day-list { display: flex; flex-direction: column; }
+  .day-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 62px 1fr;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 10px;
+    margin: 0 -10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .day-row:hover { background: var(--surface); }
+  /* the checkbox's own focus ring is small — light up the whole row with it */
+  .day-row:has(.day-check:focus-visible) { background: var(--surface); }
+  /* separator drawn inside so the rounded hover highlight stays clean */
+  .day-row + .day-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10px;
+    right: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .day-check {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--good);
+    cursor: pointer;
+  }
+  .day-tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--good);
+    background: var(--good-soft);
+    border-radius: 6px;
+    padding: 3px 8px;
+    text-align: center;
+    align-self: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .day-row.done .day-title { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .day-title { display: block; font-weight: 700; font-size: 14.5px; }
+  .day-detail { display: block; margin: 3px 0 0; color: var(--ink-soft); font-size: 13.5px; }
+
+  /* ---------- tips as pinned notes ---------- */
+  /* 300px floor => 2×2 for the four notes at desktop and tablet, 1 column on a
+     phone. The old 220px floor gave 3 across and left a lone note on row 2. */
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+  }
+  .note {
+    position: relative;
+    background: var(--accent-soft);
+    /* a flat --accent border is far too loud against the dark brown --accent-soft;
+       mixing it back toward the fill keeps the edge legible in both themes */
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--accent-soft));
+    border-radius: 4px;
+    padding: 28px 18px 20px;
+    font-size: 14px;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  /* every note gets its own tilt — the old 2n/3n pair left note 1 dead straight
+     and gave notes 2 and 4 the same angle */
+  .note:nth-child(4n + 1) { transform: rotate(-0.9deg); }
+  .note:nth-child(4n + 2) { transform: rotate(1.1deg); }
+  .note:nth-child(4n + 3) { transform: rotate(-1.3deg); }
+  .note:nth-child(4n + 4) { transform: rotate(0.8deg); }
+  /* push-pin: a dome, so the inset highlight sits top-left and the drop shadow
+     falls bottom-right */
+  .note::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--accent-strong);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.4),
+      inset -1px -1px 1px rgba(0, 0, 0, 0.2),
+      0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  .note:hover { transform: rotate(0deg) translateY(-3px); box-shadow: var(--shadow-lift); }
+  .note h3 { font-size: 14.5px; line-height: 1.45; margin-bottom: 7px; }
+  .note p { margin: 0; color: var(--ink-soft); line-height: 1.7; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 0 56px;
+    color: var(--ink-faint);
+    font-size: 13.5px;
+  }
+  footer .en { color: var(--ink-soft); font-weight: 600; }
+
+  /* ---------- narrow screens ---------- */
+  @media (max-width: 620px) {
+    .wrap, .wrap-wide { padding: 0 18px; }
+    .nav-inner { padding-left: 18px; padding-right: 18px; gap: 14px; }
+    .hero { padding: 52px 0 48px; }
+    .hero::before { background-position: 0 78px; }
+    section { padding: 44px 0; }
+    .section-head { margin-bottom: 24px; }
+    .path-step { grid-template-columns: 36px 1fr; gap: 14px; }
+    .path-num { width: 32px; height: 32px; font-size: 14px; }
+    .notes { gap: 14px; }
+  }
+  @media (max-width: 480px) {
+    /* 72px floor => 4 across at 360px (7 rows instead of 9); a 78px floor needed
+       336px of track and fell back to 3 columns on the commonest phone width */
+    .abc-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+    .abc-front .letter { font-size: 25px; }
+    .abc-front .phon { font-size: 10px; letter-spacing: -0.02em; }
+    .abc-back .word { font-size: 13px; }
+    .abc-back .phon { font-size: 9.5px; }
+    .abc-back .zh { font-size: 11.5px; }
+    .day-row { grid-template-columns: 24px 54px 1fr; gap: 10px; }
+    .day-tag { font-size: 11.5px; padding: 3px 5px; }
+    .ptab { padding: 9px 13px; font-size: 13.5px; }
+    .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
+  }
+  /* the nav's English sub-label is the first thing to go when the tab strip
+     needs the room */
+  @media (max-width: 420px) {
+    .brand .en { display: none; }
+    .brand { font-size: 16px; }
+  }
+</style>
+
+<nav class="nav" aria-label="页面小节">
+  <div class="nav-inner">
+    <div class="brand">英语笔记 <span class="en" lang="en">DAY ONE</span></div>
+    <div class="tabs" id="tabs">
+      <a class="tab-link" href="#path" data-sec="path">学习路径</a>
+      <a class="tab-link" href="#alphabet" data-sec="alphabet">字母发音</a>
+      <a class="tab-link" href="#phrases" data-sec="phrases">生存短语</a>
+      <a class="tab-link" href="#plan" data-sec="plan">七天计划</a>
+      <a class="tab-link" href="#tips" data-sec="tips">学习贴士</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="stamp" lang="en"><span aria-hidden="true">✎</span> level 0 · start here</span>
+    <h1><span class="en" lang="en">not a test. a language.</span>英语，从今天的第一页开始</h1>
+    <p class="lede">这里不追求应试的正确率，而是像小时候学母语一样：先多听、多模仿，再在真实的场景里试着开口。不用先背语法规则——说得越多，语感自然就会跟上来。慢一点没关系，目标从来不是完美，而是能自然地和人聊起来。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#path">先看学习路径</a>
+      <a class="btn btn-ghost" href="#plan">直接开始第一天</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="path">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Learning Path · 顺序很重要</span>
+        <h2>五步，从字母到脱口而出</h2>
+        <p>这五步有先后顺序，每一步都踩在前一步上。跳着学容易卡住，按顺序走反而最省力。</p>
+      </div>
+      <div class="path">
+        <div class="path-step">
+          <div class="path-num">1</div>
+          <div><h3>认识 26 个字母和它们的发音</h3><p>先解决“这个字母怎么读”，暂时不用管拼写规则，让耳朵和嘴巴先熟悉声音。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">2</div>
+          <div><h3>跟着声音模仿口型</h3><p>不用先记音标规则，多听、多模仿嘴型就好——这跟小孩学话一样，靠的是模仿，不是分析。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">3</div>
+          <div><h3>掌握第一批常用短语</h3><p>打招呼、自我介绍、问价格、请人帮忙——这几句最常被用到，多听多跟着说，自然就记住了，不用专门去背。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">4</div>
+          <div><h3>把短语拼成简单句子</h3><p>不用先学语法规则。照着已经会的句子换几个词试着说——就像小时候学中文，先会用，规则是后来才慢慢总结出来的。</p></div>
+        </div>
+        <div class="path-step">
+          <div class="path-num">5</div>
+          <div><h3>用七天养成每天开口的习惯</h3><p>语言是练出来的，不是背出来的。照下面的七天计划走一遍，让这些话变成反应，不再是知识。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="alphabet">
+    <div class="wrap-wide">
+      <div class="section-head">
+        <span class="eyebrow">Alphabet · 从声音开始</span>
+        <h2>26 个字母卡片</h2>
+        <p>正面是字母和它的名字怎么读，翻到背面是一个以它开头的例词，带音标和中文意思。</p>
+      </div>
+      <div class="abc-grid" id="abcGrid"></div>
+      <p class="abc-hint" id="abcHint">点击、悬停或按 Tab 聚焦都能翻面 · 每天从 A 念到 Z，连着念七天就顺了</p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="phrases">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Survival Phrases · 先说得出口</span>
+        <h2>生存短语手册</h2>
+        <p>四个最常遇到的场景，每句都标了音标和中文意思。不用先背，跟着念出声就好。</p>
+      </div>
+      <div class="ptabs" id="ptabs" role="tablist" aria-label="短语场景"></div>
+      <div id="ppanels"></div>
+      <p class="abc-hint" id="phraseHint">先看中文想一遍，再念出声 · 一句话每天念三遍，比念三十句一遍有用</p>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="plan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Week One · 七天启动计划</span>
+        <h2>第一周，做完这七件事</h2>
+        <p>每天只有一个小习惯，不是考试，也没有对错——做完随手打个勾就好。进度存在你这台设备的浏览器里，下次打开还在。</p>
+      </div>
+      <div class="progress-label" aria-live="polite"><span id="progressText">0 / 7 天已完成</span><span id="progressPct">0%</span></div>
+      <div class="progress-bar" id="progressBar" role="progressbar" aria-label="七天计划完成进度" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="day-list" id="dayList"></div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section id="tips">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Notes to self · 学习贴士</span>
+        <h2>五条小建议</h2>
+      </div>
+      <div class="notes">
+        <div class="note">
+          <h3>说错了也没关系</h3>
+          <p>说错是学会的必经之路。大声念出来，比在心里默读管用得多——需要练的是嘴，不只是脑子。</p>
+        </div>
+        <div class="note">
+          <h3>每天磨耳朵 15 分钟</h3>
+          <p>一开始听不懂很正常。让英语的声音和节奏天天在耳边过一遍，语感是这样养出来的。</p>
+        </div>
+        <div class="note">
+          <h3>先会说，语法慢慢补</h3>
+          <p>从说话开始，而不是从语法书开始。对方听懂了，这句话就是有用的，语法以后再补。</p>
+        </div>
+        <div class="note">
+          <h3>录下自己的声音</h3>
+          <p>用手机录一句，隔一天再听。和原音对一对，你会发现自己进步得比想象中快。</p>
+        </div>
+        <div class="note">
+          <h3>别急着逐字翻译</h3>
+          <p>听到一句英语，试着直接理解意思和画面，而不是先在脑子里翻成中文再理解——反应会越来越快，这才是母语者的思路。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="en" lang="en">keep going.</span> 语言是用出来的，不是等出来的。合上这本练习册之前，先把今天学的那句话，说出声来。
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* All transcriptions on this page are General American and use one consistent
+     style (ɛ not e, ɜːr/ər for r-coloured vowels, oʊ for the "o" diphthong), so a
+     beginner never sees the same sound written two ways. */
+
+  // letter, letter name, example word (starts with that letter), word IPA, 中文
+  var ABC = [
+    ["A","eɪ","apple","ˈæpəl","苹果"],["B","biː","book","bʊk","书"],["C","siː","cat","kæt","猫"],
+    ["D","diː","dog","dɔːɡ","狗"],["E","iː","egg","ɛɡ","鸡蛋"],["F","ɛf","fish","fɪʃ","鱼"],
+    ["G","dʒiː","girl","ɡɜːrl","女孩"],["H","eɪtʃ","hat","hæt","帽子"],["I","aɪ","ice","aɪs","冰"],
+    ["J","dʒeɪ","juice","dʒuːs","果汁"],["K","keɪ","kite","kaɪt","风筝"],["L","ɛl","lion","ˈlaɪən","狮子"],
+    ["M","ɛm","milk","mɪlk","牛奶"],["N","ɛn","nose","noʊz","鼻子"],["O","oʊ","orange","ˈɔːrɪndʒ","橙子"],
+    ["P","piː","pen","pɛn","钢笔"],["Q","kjuː","queen","kwiːn","女王"],["R","ɑːr","rain","reɪn","雨"],
+    ["S","ɛs","sun","sʌn","太阳"],["T","tiː","tree","triː","树"],["U","juː","umbrella","ʌmˈbrɛlə","雨伞"],
+    ["V","viː","van","væn","货车"],["W","ˈdʌbəljuː","water","ˈwɔːtər","水"],["X","ɛks","x-ray","ˈɛks reɪ","X 光"],
+    ["Y","waɪ","yellow","ˈjɛloʊ","黄色"],["Z","ziː","zoo","zuː","动物园"]
+  ];
+
+  /* Hearing the word matters more than reading the symbols for a true beginner,
+     and the Web Speech API needs no network — so it survives the artifact CSP.
+     Everything below degrades to a silent, still-usable page if it is missing. */
+  var CAN_SPEAK = typeof window.speechSynthesis !== "undefined" &&
+                  typeof window.SpeechSynthesisUtterance !== "undefined";
+  function speak(text, rate) {
+    if (!CAN_SPEAK) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate || 0.85;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no voices installed — stay silent rather than break */ }
+  }
+
+  var grid = document.getElementById("abcGrid");
+  ABC.forEach(function (item) {
+    var btn = document.createElement("button");
+    btn.className = "abc-card";
+    btn.type = "button";
+    btn.setAttribute("aria-label",
+      "字母 " + item[0] + "，例词 " + item[2] + "，" + item[4] + (CAN_SPEAK ? "，点按朗读" : ""));
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML =
+      '<div class="abc-inner">' +
+        '<div class="abc-face abc-front"><div class="letter" lang="en">' + item[0] + '</div><div class="phon">/' + item[1] + '/</div></div>' +
+        '<div class="abc-face abc-back"><div class="word" lang="en">' + item[2] + '</div><div class="phon">/' + item[3] + '/</div><div class="zh">' + item[4] + '</div></div>' +
+      '</div>';
+    // touch devices never fire :hover — tap has to flip the card too
+    btn.addEventListener("click", function () {
+      var flipped = btn.classList.toggle("flipped");
+      btn.setAttribute("aria-pressed", flipped ? "true" : "false");
+      speak(item[2], 0.8);
+    });
+    grid.appendChild(btn);
+  });
+  if (CAN_SPEAK) {
+    document.getElementById("abcHint").textContent =
+      "点一下卡片会翻面并读出例词 · 悬停或按 Tab 聚焦也能翻面 · 每天从 A 念到 Z，连着念七天就顺了";
+  }
+
+  var PHRASES = [
+    { key: "greet", label: "打招呼", rows: [
+      ["Hello.", "/həˈloʊ/", "你好。"],
+      ["Good morning.", "/ɡʊd ˈmɔːrnɪŋ/", "早上好。"],
+      ["How are you?", "/haʊ ɑːr juː/", "你好吗？"],
+      ["Nice to meet you.", "/naɪs tə ˈmiːt juː/", "很高兴认识你。"],
+      ["Thank you.", "/ˈθæŋk juː/", "谢谢。"],
+      ["Goodbye.", "/ˌɡʊdˈbaɪ/", "再见。"]
+    ]},
+    { key: "intro", label: "自我介绍", rows: [
+      ["My name is ___.", "/maɪ ˈneɪm ɪz/", "我叫 ___。"],
+      ["I am from China.", "/aɪ æm frəm ˈtʃaɪnə/", "我来自中国。"],
+      ["I am learning English.", "/aɪ æm ˈlɜːrnɪŋ ˈɪŋɡlɪʃ/", "我在学英语。"]
+    ]},
+    { key: "number", label: "数字与购物", rows: [
+      ["One, two, three, four, five.", "/wʌn tuː θriː fɔːr faɪv/", "一、二、三、四、五。"],
+      ["Six, seven, eight, nine, ten.", "/sɪks ˈsɛvən eɪt naɪn tɛn/", "六、七、八、九、十。"],
+      ["How much is it?", "/haʊ ˈmʌtʃ ɪz ɪt/", "这个多少钱？"],
+      ["I want one, please.", "/aɪ ˈwɑːnt wʌn pliːz/", "我要一个，谢谢。"]
+    ]},
+    { key: "help", label: "求助", rows: [
+      ["Excuse me.", "/ɪkˈskjuːz miː/", "打扰一下。"],
+      ["Sorry.", "/ˈsɑːri/", "对不起。"],
+      ["Can you help me?", "/kæn juː ˈhɛlp miː/", "你能帮我一下吗？"],
+      ["I don't understand.", "/aɪ doʊnt ˌʌndərˈstænd/", "我没听懂。"],
+      ["Could you speak slowly?", "/kʊd juː spiːk ˈsloʊli/", "你能说慢一点吗？"]
+    ]}
+  ];
+  var SAY_ICON =
+    '<span class="say" aria-hidden="true">' +
+      '<svg viewBox="0 0 16 16" width="15" height="15" focusable="false">' +
+        '<path fill="currentColor" d="M8.7 2.7a.6.6 0 0 1 .95.5v9.6a.6.6 0 0 1-.95.5L5.4 10.9H3.1A1.1 1.1 0 0 1 2 9.8V6.2a1.1 1.1 0 0 1 1.1-1.1h2.3z"/>' +
+        '<path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M11.8 5.9a3 3 0 0 1 0 4.2"/>' +
+      '</svg>' +
+    '</span>';
+  var ptabs = document.getElementById("ptabs");
+  var ppanels = document.getElementById("ppanels");
+  PHRASES.forEach(function (group, i) {
+    var tab = document.createElement("button");
+    tab.className = "ptab";
+    tab.type = "button";
+    tab.textContent = group.label;
+    tab.id = "tab-" + group.key;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    tab.setAttribute("aria-controls", "panel-" + group.key);
+    // roving tabindex: only the selected tab is in the tab order
+    tab.tabIndex = i === 0 ? 0 : -1;
+    tab.addEventListener("click", function () { selectTab(group.key); });
+    ptabs.appendChild(tab);
+
+    var panel = document.createElement("div");
+    panel.className = "ppanel" + (i === 0 ? " active" : "");
+    panel.id = "panel-" + group.key;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", "tab-" + group.key);
+    // a tabpanel only needs its own tab stop when nothing inside it is focusable
+    if (!CAN_SPEAK) panel.tabIndex = 0;
+    var table = document.createElement("div");
+    table.className = "phrase-table";
+    group.rows.forEach(function (r) {
+      // a <button> only where it does something; otherwise a plain, inert row
+      var row = document.createElement(CAN_SPEAK ? "button" : "div");
+      row.className = "phrase-row";
+      row.innerHTML =
+        '<span class="en" lang="en">' + r[0] + '</span>' +
+        '<span class="phon" aria-hidden="true">' + r[1] + '</span>' +
+        '<span class="zh">' + r[2] + '</span>' +
+        (CAN_SPEAK ? SAY_ICON : "");
+      if (CAN_SPEAK) {
+        row.type = "button";
+        // strip the fill-in blank so it isn't read out as "underscore underscore"
+        row.setAttribute("aria-label", (r[0] + " " + r[2]).replace(/_+/g, "") + " 点按朗读");
+        row.addEventListener("click", function () {
+          // "___" is a blank for the learner's own name, not something to read out
+          speak(r[0].replace(/_+/g, ""), 0.8);
+        });
+      }
+      table.appendChild(row);
+    });
+    panel.appendChild(table);
+    ppanels.appendChild(panel);
+  });
+  if (CAN_SPEAK) {
+    document.getElementById("phraseHint").textContent =
+      "点任意一句可以听发音，语速已经放慢 · 一句话每天念三遍，比念三十句一遍有用";
+  }
+  function selectTab(key) {
+    Array.prototype.forEach.call(ptabs.children, function (t, i) {
+      var on = PHRASES[i].key === key;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    Array.prototype.forEach.call(ppanels.children, function (p) {
+      p.classList.toggle("active", p.id === "panel-" + key);
+    });
+  }
+  ptabs.addEventListener("keydown", function (e) {
+    var i = Array.prototype.indexOf.call(ptabs.children, document.activeElement);
+    if (i < 0) return;
+    var n = PHRASES.length, next = -1;
+    if (e.key === "ArrowRight") next = (i + 1) % n;
+    else if (e.key === "ArrowLeft") next = (i - 1 + n) % n;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = n - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    selectTab(PHRASES[next].key);
+    ptabs.children[next].focus();
+  });
+
+  var DAYS = [
+    ["认识 26 个字母和名字", "跟着字母卡片念 10 分钟。不用背下来，混个耳熟就够了。"],
+    ["放松地模仿五个元音", '跟着念 <span class="en" lang="en">a e i o u</span> 的短音 <span class="phon">/æ/ /ɛ/ /ɪ/ /ɑː/ /ʌ/</span>，多模仿几遍就好，不用追求发音完全标准。'],
+    ["学会 6 句打招呼", "把上面「生存短语」里的打招呼那一组，说给镜子里的自己听。"],
+    ["学会 3 句自我介绍", "试着说给家人或朋友听一次，哪怕只说得出一句。"],
+    ["数字 1–10 和购物短语", '先把 1 数到 10，再练到不用想就能说出 <span class="en" lang="en">How much is it?</span>'],
+    ["回顾这五天，感受一下变化", "不用要求自己说得标准，录一段自己说的英语，和原音对一对，感受哪里像了、哪里还没跟上。"],
+    ["和真人或 App 聊 5 分钟", "不用提前准备完美的句子，用这一周学的话找个机会真的聊一次——能聊起来，就算成功。"]
+  ];
+  var STORAGE_KEY = "eng0-week-progress";
+  var state = {};
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && typeof saved === "object") state = saved;
+  } catch (e) { state = {}; }
+
+  var dayList = document.getElementById("dayList");
+  DAYS.forEach(function (d, i) {
+    var row = document.createElement("label");
+    row.className = "day-row" + (state[i] ? " done" : "");
+    // spans only — a <label> may not contain block-level elements
+    row.innerHTML =
+      '<input type="checkbox" class="day-check" data-idx="' + i + '"' + (state[i] ? " checked" : "") + '>' +
+      '<span class="day-tag" lang="en">DAY ' + (i + 1) + '</span>' +
+      '<span><span class="day-title">' + d[0] + '</span><span class="day-detail">' + d[1] + '</span></span>';
+    dayList.appendChild(row);
+  });
+
+  function updateProgress() {
+    var done = 0;
+    for (var i = 0; i < DAYS.length; i++) { if (state[i]) done++; }
+    var pct = Math.round((done / DAYS.length) * 100);
+    document.getElementById("progressText").textContent = done + " / " + DAYS.length + " 天已完成";
+    document.getElementById("progressPct").textContent = pct + "%";
+    document.getElementById("progressFill").style.width = pct + "%";
+    var bar = document.getElementById("progressBar");
+    bar.setAttribute("aria-valuenow", done);
+    bar.setAttribute("aria-valuetext", done + " / " + DAYS.length + " 天已完成");
+  }
+  dayList.addEventListener("change", function (e) {
+    if (!e.target.classList.contains("day-check")) return;
+    var idx = e.target.getAttribute("data-idx");
+    state[idx] = e.target.checked;
+    e.target.closest(".day-row").classList.toggle("done", e.target.checked);
+    updateProgress();
+    /* Update the UI first, then persist. In a sandboxed frame (or with site data
+       blocked) touching localStorage throws, and an unguarded write here used to
+       abort the handler — the box would tick but the strike-through and the
+       progress bar would not move. Losing persistence is fine; losing the
+       checklist is not. */
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) { /* private mode / blocked storage — progress just won't persist */ }
+  });
+  updateProgress();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".tab-link"));
+  var sections = links.map(function (l) { return document.getElementById(l.dataset.sec); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        links.forEach(function (l) {
+          var on = l.dataset.sec === id;
+          l.classList.toggle("active", on);
+          if (on) l.setAttribute("aria-current", "true");
+          else l.removeAttribute("aria-current");
+        });
+      }
+    });
+  }, { rootMargin: "-40% 0px -50% 0px" });
+  sections.forEach(function (s) { if (s) io.observe(s); });
+})();
+</script>
