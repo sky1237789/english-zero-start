@@ -540,6 +540,53 @@
     .phrase-row .zh { margin-top: 2px; }
   }
 
+  /* ---------- shadowing practice ---------- */
+  .shadow-material { margin-top: 32px; }
+  .shadow-material h3 { font-size: 16.5px; font-weight: 700; }
+  .shadow-material > p { margin: 5px 0 16px; color: var(--ink-soft); font-size: 14.5px; }
+  /* rows are plain <div>s (not buttons, unlike .phrase-row) because each one
+     holds two independent speed buttons — a button can't nest buttons */
+  .shadow-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1.1fr 1fr auto;
+    gap: 12px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .shadow-row:first-child { border-top: none; }
+  .shadow-row .en { font-weight: 700; font-size: 15px; }
+  .shadow-row .zh { color: var(--ink-soft); font-size: 14px; }
+  .shadow-actions { display: flex; gap: 6px; align-self: center; }
+  .shadow-speed {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .shadow-speed .say { display: flex; opacity: 1; }
+  .shadow-speed .say svg { display: block; }
+  .shadow-speed:hover, .shadow-speed:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-strong);
+    background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+  }
+  @media (max-width: 620px) {
+    .shadow-row { grid-template-columns: 1fr auto; gap: 2px 12px; padding: 13px 16px; }
+    .shadow-row .en, .shadow-row .phon, .shadow-row .zh { grid-column: 1; }
+    .shadow-row .shadow-actions { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; }
+    .shadow-row .zh { margin-top: 2px; }
+  }
+
   /* ---------- week plan ---------- */
   .progress-bar {
     height: 8px;
@@ -872,6 +919,12 @@
           <div><h3>顺口了就换材料</h3><p>不用在同一段反复太多遍，跟顺了就往前走，隔一两天换一段新的。</p></div>
         </div>
       </div>
+      <div class="shadow-material">
+        <h3>没有材料？先跟读这八句</h3>
+        <p>比单个短语长一点，带点连读和语调起伏，正适合练"跟"。每句配了两个速度——先听正常语速找感觉，跟不上就切慢速单独磨。</p>
+        <div class="phrase-table" id="shadowTable"></div>
+        <p class="abc-hint" id="shadowHint">点按钮朗读 · 先正常语速跟读一遍，卡壳的地方切慢速再磨几遍</p>
+      </div>
     </div>
   </section>
 
@@ -1132,6 +1185,44 @@
     document.getElementById("phraseHint").textContent =
       "点任意一句可以听发音，语速已经放慢 · 一句话每天念三遍，比念三十句一遍有用";
   }
+
+  // Longer, connected-speech sentences for shadowing — unlike the isolated
+  // survival phrases above, each one gets a slow AND a normal-speed button so
+  // the five-step method (listen once, shadow along, isolate, repeat) has
+  // real material to run on.
+  var SHADOW_SENTENCES = [
+    ["I'm sorry, could you say that again?", "/aɪm ˈsɑːri kʊd juː seɪ ðæt əˈɡɛn/", "对不起，你能再说一遍吗？"],
+    ["It's nice to finally meet you in person.", "/ɪts naɪs tə ˈfaɪnəli miːt juː ɪn ˈpɜːrsən/", "很高兴能当面见到你。"],
+    ["I've been learning English for about a month.", "/aɪv bɪn ˈlɜːrnɪŋ ˈɪŋɡlɪʃ fər əˈbaʊt ə mʌnθ/", "我学英语大概一个月了。"],
+    ["Sorry, I didn't catch your name.", "/ˈsɑːri aɪ ˈdɪdənt kætʃ jʊr neɪm/", "抱歉，我没听清你的名字。"],
+    ["Do you know where the bathroom is?", "/duː juː noʊ wɛr ðə ˈbæθruːm ɪz/", "你知道卫生间在哪里吗？"],
+    ["I'll have the same as him, please.", "/aɪl hæv ðə seɪm æz hɪm pliːz/", "我要一份跟他一样的，谢谢。"],
+    ["Thanks so much, I really appreciate it.", "/θæŋks soʊ mʌtʃ aɪ ˈriːəli əˈpriːʃieɪt ɪt/", "太感谢了，真的很感激。"],
+    ["Let's talk about it again tomorrow.", "/lɛts tɔːk əˈbaʊt ɪt əˈɡɛn təˈmɑːroʊ/", "我们明天再聊这件事吧。"]
+  ];
+  var shadowTable = document.getElementById("shadowTable");
+  SHADOW_SENTENCES.forEach(function (r) {
+    var row = document.createElement("div");
+    row.className = "shadow-row";
+    row.innerHTML =
+      '<span class="en" lang="en">' + r[0] + '</span>' +
+      '<span class="phon" aria-hidden="true">' + r[1] + '</span>' +
+      '<span class="zh">' + r[2] + '</span>' +
+      (CAN_SPEAK ?
+        '<span class="shadow-actions">' +
+          '<button type="button" class="shadow-speed">' + SAY_ICON + '<span>慢速</span></button>' +
+          '<button type="button" class="shadow-speed">' + SAY_ICON + '<span>正常</span></button>' +
+        '</span>' : '');
+    if (CAN_SPEAK) {
+      var speedBtns = row.querySelectorAll(".shadow-speed");
+      speedBtns[0].setAttribute("aria-label", "慢速朗读：" + r[0]);
+      speedBtns[0].addEventListener("click", function () { speak(r[0], 0.7); });
+      speedBtns[1].setAttribute("aria-label", "正常语速朗读：" + r[0]);
+      speedBtns[1].addEventListener("click", function () { speak(r[0], 1); });
+    }
+    shadowTable.appendChild(row);
+  });
+
   function selectTab(key) {
     Array.prototype.forEach.call(ptabs.children, function (t, i) {
       var on = PHRASES[i].key === key;
